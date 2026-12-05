@@ -9,7 +9,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.address)
 const mapsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
 const appleMapsLink = `https://maps.apple.com/?daddr=${encodeURIComponent(site.address)}`;
 const display = "font-[family-name:var(--font-display)]";
-
+import Reviews from "./components/Reviews";
 function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -111,9 +111,7 @@ export default function Home() {
         {/* Google yorumları (sonra doldurulacak) */}
         <section id="yorumlar" className="mx-auto max-w-6xl px-4 py-14">
           <h2 className={`${display} mb-8 text-4xl font-bold md:text-5xl`}>Müşteri yorumları</h2>
-          <div className="rounded-2xl border border-dashed border-white/20 p-10 text-center text-neutral-400">
-            Google yorumları yakında burada olacak.
-          </div>
+          <Reviews />
         </section>
 
         {/* İletişim */}
@@ -158,10 +156,6 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 py-6 text-center text-sm text-neutral-500">
-        © 2026 {site.name}. Tüm hakları saklıdır.
-      </footer>
-
       {/* Sadece telefonda görünen sabit alt çubuk */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-white/10 bg-neutral-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         <a href={telHref} className="py-4 text-center text-sm font-semibold active:bg-white/10">
@@ -187,6 +181,11 @@ export default function Home() {
           Yol tarifi
         </a>
       </div>
+
+      <footer className="border-t border-white/10 py-6 text-center text-sm text-neutral-500">
+        © 2026 {site.name}. Tüm hakları saklıdır.
+      </footer>
+
     </div>
   );
 }

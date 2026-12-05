@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -25,7 +26,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" className={display.variable}>
-      <body className="bg-neutral-950 antialiased">{children}</body>
+      <body className="bg-neutral-950 antialiased">
+        {children}
+        <Script
+          src="https://elfsightcdn.com/platform.js"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

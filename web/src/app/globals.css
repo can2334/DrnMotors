@@ -24,11 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-/* Free Google Reviews Widget yazısını / linkini gizle */
-.elfsight-app-fd7b50fd-cf48-4275-a491-5060ffc95600 a[href*="elfsight.com/google-reviews-widget"],
-.elfsight-app-fd7b50fd-cf48-4275-a491-5060ffc95600 a[href*="elfsight.com"] {
+.elfsight-reviews-box a[href*="elfsight.com"],
+.elfsight-reviews-box a[href*="google-reviews-widget"],
+.elfsight-reviews-box [class*="eapps-widget-toolbar"] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}.elfsight-clip-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.elfsight-clip-box > div[class*="elfsight-app"] {
+  margin-bottom: -60px;
 }

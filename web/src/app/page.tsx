@@ -1,5 +1,7 @@
+import Image from "next/image";
+import Reviews from "./components/Reviews";
 import { site } from "@/lib/site";
-
+import Header from "./components/Header";
 const digits = site.phone.replace(/\D/g, "").replace(/^0/, "");
 const telHref = `tel:+90${digits}`;
 const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
@@ -9,7 +11,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.address)
 const mapsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
 const appleMapsLink = `https://maps.apple.com/?daddr=${encodeURIComponent(site.address)}`;
 const display = "font-[family-name:var(--font-display)]";
-import Reviews from "./components/Reviews";
+
 function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,31 +45,8 @@ const contactCards = [
 export default function Home() {
   return (
     <div className="min-h-dvh bg-neutral-950 pb-20 text-white md:pb-0">
-      {/* Üst menü */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-neutral-950/90 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <a href="#" className={`${display} text-2xl font-bold tracking-wide`}>
-            DRN <span className="text-orange-500">MOTORS</span>
-          </a>
-          <nav className="hidden gap-8 text-sm text-neutral-300 md:flex">
-            <a href="#hizmetler" className="hover:text-white">Hizmetler</a>
-            <a href="#yorumlar" className="hover:text-white">Yorumlar</a>
-            <a href="#iletisim" className="hover:text-white">İletişim</a>
-          </nav>
-          <a
-            href={waLink}
-            className="rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-black hover:bg-orange-400 active:bg-orange-600"
-          >
-            WhatsApp
-          </a>
-        </div>
-        {/* Sadece telefonda */}
-        <nav className="flex gap-6 overflow-x-auto border-t border-white/10 px-4 py-3 text-sm text-neutral-300 md:hidden">
-          <a href="#hizmetler" className="shrink-0">Hizmetler</a>
-          <a href="#yorumlar" className="shrink-0">Yorumlar</a>
-          <a href="#iletisim" className="shrink-0">İletişim</a>
-        </nav>
-      </header>
+
+      <Header />
 
       <main>
         {/* Açılış */}
@@ -77,7 +56,7 @@ export default function Home() {
             Motosikletin için <span className="text-orange-500">güvenilir</span> adres.
           </h1>
           <p className="mt-6 max-w-xl text-base text-neutral-300 md:text-lg">
-            Motor satışı, servis ve bakım, yedek parça. Hepsi tek yerde, {site.owner} güvencesiyle.
+            servis ve bakım, yedek parça. Hepsi tek yerde, {site.owner} güvencesiyle.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -108,7 +87,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Google yorumları (sonra doldurulacak) */}
+        {/* Google yorumları */}
         <section id="yorumlar" className="mx-auto max-w-6xl px-4 py-14">
           <h2 className={`${display} mb-8 text-4xl font-bold md:text-5xl`}>Müşteri yorumları</h2>
           <Reviews />
@@ -156,8 +135,12 @@ export default function Home() {
         </section>
       </main>
 
+      <footer className="border-t border-white/10 py-6 text-center text-sm text-neutral-500">
+        © 2026 {site.name}. Tüm hakları saklıdır.
+      </footer>
+
       {/* Sadece telefonda görünen sabit alt çubuk */}
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-white/10 bg-neutral-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-white/10 bg-neutral-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         <a href={telHref} className="py-4 text-center text-sm font-semibold active:bg-white/10">
           Ara
         </a>
@@ -170,7 +153,7 @@ export default function Home() {
           rel="noopener noreferrer"
           className="py-4 text-center text-sm font-semibold active:bg-white/10"
         >
-          Yol tarifi
+          Google
         </a>
         <a
           href={appleMapsLink}
@@ -178,14 +161,9 @@ export default function Home() {
           rel="noopener noreferrer"
           className="py-4 text-center text-sm font-semibold active:bg-white/10"
         >
-          Yol tarifi
+          Apple
         </a>
       </div>
-
-      <footer className="border-t border-white/10 py-6 text-center text-sm text-neutral-500">
-        © 2026 {site.name}. Tüm hakları saklıdır.
-      </footer>
-
     </div>
   );
 }

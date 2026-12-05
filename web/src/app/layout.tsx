@@ -14,7 +14,7 @@ const display = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DRN MOTORS | Mamak, Ankara Motosiklet Satış ve Servis",
+    default: "DRN MOTORS",
     template: "%s | DRN MOTORS",
   },
   description:
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "/",
     siteName: "DRN MOTORS",
-    title: "DRN MOTORS | Mamak, Ankara Motosiklet Satış ve Servis",
+    title: "DRN MOTORS",
     description: "Motosiklet satışı, servis, bakım ve yedek parça. Mamak, Ankara.",
   },
   robots: { index: true, follow: true },

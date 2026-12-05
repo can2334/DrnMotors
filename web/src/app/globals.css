@@ -38,4 +38,10 @@ body {
 
 .elfsight-clip-box > div[class*="elfsight-app"] {
   margin-bottom: -90px;
+}html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
 }

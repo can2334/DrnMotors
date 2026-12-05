@@ -12,4 +12,5 @@ export const site = {
     ],
     elfsightId: "elfsight-app-b1dee2b7-2cff-4f46-8f54-8058bfad674b",
     placeId: "ChIJ2R3tIrJR0xQRI0-SmsuwWoc", 
+    
 };

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Reviews from "./components/Reviews";
 import { site } from "@/lib/site";
 import Header from "./components/Header";
+import Haritalar from "./components/Haritalar";
 const digits = site.phone.replace(/\D/g, "").replace(/^0/, "");
 const telHref = `tel:+90${digits}`;
 const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
@@ -114,24 +115,8 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="relative mt-6 overflow-hidden rounded-3xl border border-white/10">
-            <iframe
-              src={mapSrc}
-              className="h-[360px] w-full border-0 grayscale invert-[0.9] contrast-[0.9] md:h-[440px]"
-              loading="lazy"
-              title="DRN MOTORS konum"
-            />
-            <div className="border-t border-white/10 bg-neutral-950/95 p-6 md:absolute md:bottom-6 md:left-6 md:max-w-sm md:rounded-2xl md:border">
-              <p className={`${display} text-2xl font-bold`}>
-                DRN <span className="text-orange-500">MOTORS</span>
-              </p>
-              <p className="mt-3 text-sm text-neutral-300">{site.address}</p>
-              <div className="mt-4 flex items-start gap-2 text-sm text-neutral-400">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-green-500" />
-                <span>{site.hours}</span>
-              </div>
-            </div>
-          </div>
+          < Haritalar />
+
         </section>
       </main>
 

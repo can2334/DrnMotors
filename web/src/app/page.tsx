@@ -138,32 +138,6 @@ export default function Home() {
       <footer className="border-t border-white/10 py-6 text-center text-sm text-neutral-500">
         © 2026 {site.name}. Tüm hakları saklıdır.
       </footer>
-
-      {/* Sadece telefonda görünen sabit alt çubuk */}
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-white/10 bg-neutral-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <a href={telHref} className="py-4 text-center text-sm font-semibold active:bg-white/10">
-          Ara
-        </a>
-        <a href={waLink} className="bg-orange-500 py-4 text-center text-sm font-semibold text-black active:bg-orange-400">
-          WhatsApp
-        </a>
-        <a
-          href={mapsLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="py-4 text-center text-sm font-semibold active:bg-white/10"
-        >
-          Google
-        </a>
-        <a
-          href={appleMapsLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="py-4 text-center text-sm font-semibold active:bg-white/10"
-        >
-          Apple
-        </a>
-      </div>
     </div>
   );
 }
